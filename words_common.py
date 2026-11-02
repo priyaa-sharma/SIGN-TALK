@@ -1,8 +1,8 @@
 import numpy as np
 
-SEQ_LEN = 30            # every clip is squeezed to 30 frames
-CLIP_SECONDS = 2.0      # how long you sign for
-COUNTDOWN = 2.0         # get-ready time before each clip
+SEQ_LEN = 30           
+CLIP_SECONDS = 2.0   
+COUNTDOWN = 2.0        
 
 WORD_DISPLAY = {
     "THANKS": "THANK YOU",
