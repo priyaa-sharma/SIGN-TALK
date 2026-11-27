@@ -24,16 +24,16 @@ from words_common import (CLIP_SECONDS, COUNTDOWN, clip_to_sequence,
                           save_phrase_metadata, two_hand_frame_features)
 
 APP_NAME = "SignTalk"
-TITLE_FONT = [r"C:\Windows\Fonts\bahnschrift.ttf", "arial.ttf"]
-BODY_FONT = [r"C:\Windows\Fonts\segoeui.ttf", "arial.ttf"]
-HEADER = (31, 28, 44)
-STATUS_BOX = (45, 40, 66)
-SENTENCE_BOX = (19, 17, 28)
-BOX_OUTLINE = (139, 92, 246)
-ACCENT = (139, 92, 246)
-TEXT = (245, 243, 255)
-HINT_TEXT = (165, 161, 194)
-TITLE_COLOR = (245, 243, 255)
+TITLE_FONT = [r"C:\Windows\Fonts\SegUIVar.ttf", r"C:\Windows\Fonts\seguisb.ttf", "arial.ttf"]
+BODY_FONT = [r"C:\Windows\Fonts\SegUIVar.ttf", r"C:\Windows\Fonts\segoeui.ttf", "arial.ttf"]
+HEADER = (217, 119, 155)
+STATUS_BOX = (184, 90, 125)
+SENTENCE_BOX = (253, 232, 239)
+BOX_OUTLINE = (217, 119, 155)
+ACCENT = (217, 119, 155)
+TEXT = (255, 245, 249)
+HINT_TEXT = (143, 61, 94)
+TITLE_COLOR = (255, 247, 250)
 
 
 def load_font(paths, size):
@@ -78,8 +78,8 @@ def render_ui(frame, status, sentence, hold_progress=0.0, show_chrome=True):
         bar_w = pw - 8
         bar_x0 = W / 2 - bar_w / 2
         bar_y0 = y_top + 41
-        od.rectangle([bar_x0, bar_y0, bar_x0 + bar_w, bar_y0 + 7], fill=(19, 17, 28, 220))
-        fill_color = (34, 211, 238, 240) if hold_progress >= 0.99 else (244, 114, 182, 240)
+        od.rectangle([bar_x0, bar_y0, bar_x0 + bar_w, bar_y0 + 7], fill=(94, 35, 60, 220))
+        fill_color = (255, 245, 249, 240) if hold_progress >= 0.99 else (244, 143, 177, 240)
         od.rectangle([bar_x0, bar_y0, bar_x0 + bar_w * hold_progress, bar_y0 + 7], fill=fill_color)
 
     if show_chrome:
@@ -100,7 +100,7 @@ def render_ui(frame, status, sentence, hold_progress=0.0, show_chrome=True):
         if hint:
             d.text((W / 2, H - 56), shown, font=F_STATUS, fill=HINT_TEXT, anchor="mm")
         else:
-            d.text((W / 2, H - 56), shown, font=F_SENT, fill=TEXT, anchor="mm")
+            d.text((W / 2, H - 56), shown, font=F_SENT, fill=(74, 25, 44), anchor="mm")
         d.rectangle([0, 0, W - 1, H - 1], outline=ACCENT, width=6)
     return cv2.cvtColor(np.array(img.convert("RGB")), cv2.COLOR_RGB2BGR)
 
@@ -150,15 +150,19 @@ def run_opencv_overlay():
 class SignTalkGUI:
     """Full interactive Tkinter dashboard for SignTalk."""
 
-    BG = "#13111C"
-    CARD = "#1F1C2C"
-    CARD_ALT = "#2D2842"
-    ACCENT = "#8B5CF6"
-    ACCENT_HOVER = "#7C3AED"
-    FG = "#F5F3FF"
-    MUTED = "#A5A1C2"
-    GREEN = "#22D3EE"
-    AMBER = "#F472B6"
+    BG = "#FDE8EF"
+    CARD = "#FCE0EA"
+    CARD_ALT = "#F7C6D7"
+    LEFT_CARD = "#CE7698"
+    LEFT_DARK = "#B85A7D"
+    ACCENT = "#D9779B"
+    ACCENT_DARK = "#9D3C63"
+    ACCENT_HOVER = "#C45E84"
+    FG = "#4A192C"
+    LIGHT_FG = "#FFF7FA"
+    MUTED = "#7D3B56"
+    GREEN = "#BE185D"
+    AMBER = "#9D174D"
 
     def __init__(self, root):
         self.root = root
@@ -201,90 +205,92 @@ class SignTalkGUI:
         style = ttk.Style()
         style.theme_use("clam")
         style.configure("TNotebook", background=self.BG, borderwidth=0)
-        style.configure("TNotebook.Tab", background=self.CARD, foreground=self.MUTED, padding=(12, 6), font=("Segoe UI", 10, "bold"))
-        style.map("TNotebook.Tab", background=[("selected", self.ACCENT)], foreground=[("selected", self.FG)])
+        style.configure("TNotebook.Tab", background=self.CARD_ALT, foreground=self.FG, padding=(9, 6), font=("Segoe UI Variable Text", 9, "bold"))
+        style.map("TNotebook.Tab", background=[("selected", self.ACCENT)], foreground=[("selected", self.LIGHT_FG)])
         style.configure("TProgressbar", troughcolor=self.CARD_ALT, background=self.GREEN, thickness=12)
-        style.configure("Guide.Treeview", background=self.CARD_ALT, fieldbackground=self.CARD_ALT, foreground=self.FG, rowheight=24, borderwidth=0, font=("Segoe UI", 9))
-        style.configure("Guide.Treeview.Heading", background=self.CARD, foreground=self.MUTED, relief="flat", font=("Segoe UI", 9, "bold"))
-        style.map("Guide.Treeview", background=[("selected", self.ACCENT)], foreground=[("selected", self.FG)])
+        style.configure("Guide.Treeview", background="#FFF5F8", fieldbackground="#FFF5F8", foreground=self.FG, rowheight=24, borderwidth=0, font=("Segoe UI Variable Text", 9))
+        style.configure("Guide.Treeview.Heading", background=self.CARD_ALT, foreground=self.FG, relief="flat", font=("Segoe UI Variable Text", 9, "bold"))
+        style.map("Guide.Treeview", background=[("selected", self.ACCENT)], foreground=[("selected", self.LIGHT_FG)])
 
-    def _btn(self, parent, text, cmd, bg=None, width=None):
+    def _btn(self, parent, text, cmd, bg=None, fg=None, width=None):
+        btn_bg = bg or self.CARD_ALT
+        btn_fg = fg or (self.LIGHT_FG if btn_bg in (self.ACCENT, self.ACCENT_DARK, self.LEFT_DARK, self.LEFT_CARD) else self.FG)
         return tk.Button(
             parent,
             text=text,
             command=cmd,
-            bg=bg or self.CARD_ALT,
-            fg=self.FG,
+            bg=btn_bg,
+            fg=btn_fg,
             activebackground=self.ACCENT_HOVER,
-            activeforeground=self.FG,
+            activeforeground=self.LIGHT_FG,
             relief="flat",
             bd=0,
             padx=10,
             pady=6,
             cursor="hand2",
-            font=("Segoe UI", 9, "bold"),
+            font=("Segoe UI Variable Text", 9, "bold"),
             width=width,
         )
 
     def _build_layout(self):
-        # Top Header
-        header = tk.Frame(self.root, bg=self.ACCENT, height=52)
+        # Top Header (title centered)
+        header = tk.Frame(self.root, bg=self.ACCENT, height=54)
         header.pack(fill="x")
         header.pack_propagate(False)
-        tk.Label(header, text="SignTalk", bg=self.ACCENT, fg=self.FG, font=("Bahnschrift", 20, "bold")).pack(side="left", padx=16)
-        self.header_info = tk.Label(header, text="", bg=self.ACCENT, fg="#E4E4E7", font=("Segoe UI", 10))
+        tk.Label(header, text="SignTalk", bg=self.ACCENT, fg=self.LIGHT_FG, font=("Segoe UI Variable Display", 21, "bold")).place(relx=0.5, rely=0.5, anchor="center")
+        self.header_info = tk.Label(header, text="", bg=self.ACCENT, fg=self.LIGHT_FG, font=("Segoe UI Variable Text", 9, "bold"))
         self.header_info.pack(side="right", padx=16)
         self._refresh_model_summary()
 
         body = tk.Frame(self.root, bg=self.BG)
         body.pack(fill="both", expand=True, padx=14, pady=12)
 
-        # Left Pane: Video + Sentence + Suggestions
-        left = tk.Frame(body, bg=self.BG)
+        # Left Pane (slightly darker rose pink dashboard)
+        left = tk.Frame(body, bg=self.LEFT_CARD, padx=10, pady=10)
         left.pack(side="left", fill="both", expand=True, padx=(0, 12))
 
-        video_card = tk.Frame(left, bg=self.CARD, padx=8, pady=8)
+        video_card = tk.Frame(left, bg=self.LEFT_DARK, padx=8, pady=8)
         video_card.pack(fill="both", expand=True)
-        self.video_label = tk.Label(video_card, bg="#09090B")
+        self.video_label = tk.Label(video_card, bg="#3B1626")
         self.video_label.pack(fill="both", expand=True)
 
         # Word suggestions bar
-        sug_frame = tk.Frame(left, bg=self.BG)
+        sug_frame = tk.Frame(left, bg=self.LEFT_CARD)
         sug_frame.pack(fill="x", pady=(8, 4))
-        tk.Label(sug_frame, text="Suggestions:", bg=self.BG, fg=self.MUTED, font=("Segoe UI", 9, "bold")).pack(side="left", padx=(0, 8))
+        tk.Label(sug_frame, text="Suggestions:", bg=self.LEFT_CARD, fg=self.LIGHT_FG, font=("Segoe UI Variable Text", 9, "bold")).pack(side="left", padx=(0, 8))
         self.suggestion_btns = []
         for i in range(3):
-            b = self._btn(sug_frame, "-", lambda idx=i: self._pick_suggestion(idx), bg=self.CARD)
+            b = self._btn(sug_frame, "-", lambda idx=i: self._pick_suggestion(idx), bg=self.LEFT_DARK, fg=self.LIGHT_FG)
             b.pack(side="left", padx=4)
             b.configure(state="disabled")
             self.suggestion_btns.append(b)
 
         # Sentence display + controls
-        sent_card = tk.Frame(left, bg=self.CARD, padx=12, pady=10)
+        sent_card = tk.Frame(left, bg=self.LEFT_DARK, padx=12, pady=10)
         sent_card.pack(fill="x", pady=(4, 0))
         self.sentence_var = tk.StringVar(value="Your signed sentence appears here...")
         tk.Label(
             sent_card,
             textvariable=self.sentence_var,
-            bg=self.CARD,
-            fg=self.FG,
-            font=("Segoe UI", 15, "bold"),
+            bg=self.LEFT_DARK,
+            fg=self.LIGHT_FG,
+            font=("Segoe UI Variable Text", 15, "bold"),
             anchor="w",
             wraplength=680,
             justify="left",
         ).pack(fill="x", pady=(0, 8))
 
-        btn_row = tk.Frame(sent_card, bg=self.CARD)
+        btn_row = tk.Frame(sent_card, bg=self.LEFT_DARK)
         btn_row.pack(fill="x")
-        self._btn(btn_row, "Speak Sentence", self._speak_sentence, bg=self.ACCENT).pack(side="left", padx=(0, 6))
+        self._btn(btn_row, "Speak Sentence", self._speak_sentence, bg=self.ACCENT_DARK, fg=self.LIGHT_FG).pack(side="left", padx=(0, 6))
         self._btn(btn_row, "Space", self.rec.add_space).pack(side="left", padx=4)
         self._btn(btn_row, "Backspace", self.rec.backspace).pack(side="left", padx=4)
         self._btn(btn_row, "Clear", self.rec.reset_sentence).pack(side="left", padx=4)
         self._btn(btn_row, "Copy", self._copy_sentence).pack(side="left", padx=4)
         self._btn(btn_row, "Save .txt", self._save_transcript).pack(side="left", padx=4)
 
-        # Right Pane: Notebook Tabs
-        right = tk.Frame(body, bg=self.BG, width=390)
+        # Right Pane: Notebook Tabs (widened so all 4 tab titles fit cleanly)
+        right = tk.Frame(body, bg=self.BG, width=430)
         right.pack(side="right", fill="y")
         right.pack_propagate(False)
 
@@ -301,7 +307,7 @@ class SignTalkGUI:
         tab = tk.Frame(self.tabs, bg=self.CARD, padx=14, pady=14)
         self.tabs.add(tab, text="Interpreter")
 
-        tk.Label(tab, text="Recognition Mode", bg=self.CARD, fg=self.MUTED, font=("Segoe UI", 9, "bold")).pack(anchor="w")
+        tk.Label(tab, text="Recognition Mode", bg=self.CARD, fg=self.MUTED, font=("Segoe UI Variable Text", 9, "bold")).pack(anchor="w")
         self.mode_var = tk.StringVar(value="auto")
         mode_row = tk.Frame(tab, bg=self.CARD)
         mode_row.pack(fill="x", pady=(4, 12))
@@ -309,11 +315,11 @@ class SignTalkGUI:
             tk.Radiobutton(
                 mode_row, text=text, variable=self.mode_var, value=val,
                 command=lambda: self.rec.set_mode(self.mode_var.get()),
-                bg=self.CARD, fg=self.FG, selectcolor=self.ACCENT, activebackground=self.CARD,
-                activeforeground=self.FG, font=("Segoe UI", 9)
+                bg=self.CARD, fg=self.FG, selectcolor="#FFF5F8", activebackground=self.CARD,
+                activeforeground=self.FG, font=("Segoe UI Variable Text", 9)
             ).pack(side="left", padx=(0, 8))
 
-        tk.Label(tab, text="Voice & Speech Mode", bg=self.CARD, fg=self.MUTED, font=("Segoe UI", 9, "bold")).pack(anchor="w")
+        tk.Label(tab, text="Voice & Speech Mode", bg=self.CARD, fg=self.MUTED, font=("Segoe UI Variable Text", 9, "bold")).pack(anchor="w")
         self.speak_mode_var = tk.StringVar(value="live")
         sp_row = tk.Frame(tab, bg=self.CARD)
         sp_row.pack(fill="x", pady=(4, 8))
@@ -321,13 +327,13 @@ class SignTalkGUI:
             tk.Radiobutton(
                 sp_row, text=text, variable=self.speak_mode_var, value=val,
                 command=lambda: setattr(self.rec, "speak_mode", self.speak_mode_var.get()),
-                bg=self.CARD, fg=self.FG, selectcolor=self.ACCENT, activebackground=self.CARD,
-                activeforeground=self.FG, font=("Segoe UI", 9)
+                bg=self.CARD, fg=self.FG, selectcolor="#FFF5F8", activebackground=self.CARD,
+                activeforeground=self.FG, font=("Segoe UI Variable Text", 9)
             ).pack(side="left", padx=(0, 10))
 
         lang_row = tk.Frame(tab, bg=self.CARD)
         lang_row.pack(fill="x", pady=(4, 10))
-        tk.Label(lang_row, text="Language:", bg=self.CARD, fg=self.FG, font=("Segoe UI", 9)).pack(side="left")
+        tk.Label(lang_row, text="Language:", bg=self.CARD, fg=self.FG, font=("Segoe UI Variable Text", 9)).pack(side="left")
         self.lang_var = tk.StringVar(value="en - English")
         lang_menu = ttk.Combobox(
             lang_row, textvariable=self.lang_var, state="readonly", width=18,
@@ -340,34 +346,34 @@ class SignTalkGUI:
         tk.Checkbutton(
             tab, text="Mute voice output", variable=self.mute_var,
             command=lambda: set_muted(self.mute_var.get()),
-            bg=self.CARD, fg=self.FG, selectcolor=self.ACCENT, activebackground=self.CARD,
-            activeforeground=self.FG, font=("Segoe UI", 9)
+            bg=self.CARD, fg=self.FG, selectcolor="#FFF5F8", activebackground=self.CARD,
+            activeforeground=self.FG, font=("Segoe UI Variable Text", 9)
         ).pack(anchor="w")
 
         self.autocorrect_var = tk.BooleanVar(value=True)
         tk.Checkbutton(
             tab, text="Auto-correct partial word on Space", variable=self.autocorrect_var,
             command=lambda: setattr(self.rec, "auto_correct", self.autocorrect_var.get()),
-            bg=self.CARD, fg=self.FG, selectcolor=self.ACCENT, activebackground=self.CARD,
-            activeforeground=self.FG, font=("Segoe UI", 9)
+            bg=self.CARD, fg=self.FG, selectcolor="#FFF5F8", activebackground=self.CARD,
+            activeforeground=self.FG, font=("Segoe UI Variable Text", 9)
         ).pack(anchor="w", pady=(2, 14))
 
         # Hold progress
-        tk.Label(tab, text="Letter Hold Lock-In", bg=self.CARD, fg=self.MUTED, font=("Segoe UI", 9, "bold")).pack(anchor="w")
+        tk.Label(tab, text="Letter Hold Lock-In", bg=self.CARD, fg=self.MUTED, font=("Segoe UI Variable Text", 9, "bold")).pack(anchor="w")
         self.hold_bar = ttk.Progressbar(tab, maximum=100, value=0)
         self.hold_bar.pack(fill="x", pady=(4, 14))
 
         # Top-3 predictions
-        tk.Label(tab, text="Top-3 Live Predictions", bg=self.CARD, fg=self.MUTED, font=("Segoe UI", 9, "bold")).pack(anchor="w", pady=(0, 6))
+        tk.Label(tab, text="Top-3 Live Predictions", bg=self.CARD, fg=self.MUTED, font=("Segoe UI Variable Text", 9, "bold")).pack(anchor="w", pady=(0, 6))
         self.top3_rows = []
         for _ in range(3):
             row = tk.Frame(tab, bg=self.CARD_ALT, padx=8, pady=6)
             row.pack(fill="x", pady=3)
-            lbl = tk.Label(row, text="-", bg=self.CARD_ALT, fg=self.FG, font=("Segoe UI", 10, "bold"), width=12, anchor="w")
+            lbl = tk.Label(row, text="-", bg=self.CARD_ALT, fg=self.FG, font=("Segoe UI Variable Text", 10, "bold"), width=12, anchor="w")
             lbl.pack(side="left")
             bar = ttk.Progressbar(row, maximum=100, value=0)
             bar.pack(side="left", fill="x", expand=True, padx=8)
-            pct = tk.Label(row, text="0%", bg=self.CARD_ALT, fg=self.MUTED, font=("Segoe UI", 9), width=5, anchor="e")
+            pct = tk.Label(row, text="0%", bg=self.CARD_ALT, fg=self.MUTED, font=("Segoe UI Variable Text", 9), width=5, anchor="e")
             pct.pack(side="right")
             self.top3_rows.append((lbl, bar, pct))
 
@@ -384,15 +390,15 @@ class SignTalkGUI:
             rb = tk.Radiobutton(
                 filter_row, text=text, variable=self.guide_filter_var, value=val,
                 command=self._filter_guide_list,
-                bg=self.CARD, fg=self.FG, selectcolor=self.ACCENT, activebackground=self.CARD,
-                activeforeground=self.FG, font=("Segoe UI", 9, "bold")
+                bg=self.CARD, fg=self.FG, selectcolor="#FFF5F8", activebackground=self.CARD,
+                activeforeground=self.FG, font=("Segoe UI Variable Text", 9, "bold")
             )
             rb.pack(side="left", padx=(0, 8))
             self.guide_filter_btns[val] = rb
 
         search_row = tk.Frame(tab, bg=self.CARD)
         search_row.pack(fill="x", pady=(0, 8))
-        tk.Label(search_row, text="Search:", bg=self.CARD, fg=self.MUTED, font=("Segoe UI", 9)).pack(side="left")
+        tk.Label(search_row, text="Search:", bg=self.CARD, fg=self.MUTED, font=("Segoe UI Variable Text", 9)).pack(side="left")
         self.guide_search_var = tk.StringVar()
         self.guide_search_var.trace_add("write", lambda *_: self._filter_guide_list())
         tk.Entry(
@@ -427,17 +433,17 @@ class SignTalkGUI:
         detail = tk.Frame(tab, bg=self.CARD_ALT, padx=10, pady=10)
         detail.pack(fill="x", pady=(10, 0))
 
-        self.guide_canvas = tk.Canvas(detail, width=130, height=118, bg="#13111C", highlightthickness=1, highlightbackground=self.ACCENT)
+        self.guide_canvas = tk.Canvas(detail, width=130, height=118, bg=self.LEFT_DARK, highlightthickness=1, highlightbackground=self.ACCENT)
         self.guide_canvas.pack(side="left", padx=(0, 10))
 
         info_col = tk.Frame(detail, bg=self.CARD_ALT)
         info_col.pack(side="left", fill="both", expand=True)
         self.guide_title_var = tk.StringVar(value="Select a sign")
-        tk.Label(info_col, textvariable=self.guide_title_var, bg=self.CARD_ALT, fg=self.GREEN, font=("Bahnschrift", 13, "bold"), anchor="w").pack(fill="x")
+        tk.Label(info_col, textvariable=self.guide_title_var, bg=self.CARD_ALT, fg=self.GREEN, font=("Segoe UI Variable Display", 13, "bold"), anchor="w").pack(fill="x")
         self.guide_sub_var = tk.StringVar(value="")
-        tk.Label(info_col, textvariable=self.guide_sub_var, bg=self.CARD_ALT, fg=self.MUTED, font=("Segoe UI", 8), anchor="w").pack(fill="x")
+        tk.Label(info_col, textvariable=self.guide_sub_var, bg=self.CARD_ALT, fg=self.MUTED, font=("Segoe UI Variable Text", 8), anchor="w").pack(fill="x")
         self.guide_desc_var = tk.StringVar(value="")
-        tk.Label(info_col, textvariable=self.guide_desc_var, bg=self.CARD_ALT, fg=self.FG, font=("Segoe UI", 9), wraplength=200, justify="left", anchor="w").pack(fill="x", pady=(4, 6))
+        tk.Label(info_col, textvariable=self.guide_desc_var, bg=self.CARD_ALT, fg=self.FG, font=("Segoe UI Variable Text", 9), wraplength=200, justify="left", anchor="w").pack(fill="x", pady=(4, 6))
         self._btn(info_col, "Hear Sign", self._hear_selected_guide, bg=self.ACCENT).pack(anchor="w")
 
         self._refresh_guide_data()
@@ -446,7 +452,7 @@ class SignTalkGUI:
         tab = tk.Frame(self.tabs, bg=self.CARD, padx=14, pady=14)
         self.tabs.add(tab, text="Practice Quiz")
 
-        tk.Label(tab, text="Quiz Category", bg=self.CARD, fg=self.MUTED, font=("Segoe UI", 9, "bold")).pack(anchor="w")
+        tk.Label(tab, text="Quiz Category", bg=self.CARD, fg=self.MUTED, font=("Segoe UI Variable Text", 9, "bold")).pack(anchor="w")
         self.quiz_cat = tk.StringVar(value="mixed")
         cat_row = tk.Frame(tab, bg=self.CARD)
         cat_row.pack(fill="x", pady=(4, 14))
@@ -454,15 +460,15 @@ class SignTalkGUI:
             tk.Radiobutton(
                 cat_row, text=text, variable=self.quiz_cat, value=val,
                 command=self._set_quiz_category,
-                bg=self.CARD, fg=self.FG, selectcolor=self.ACCENT, activebackground=self.CARD,
-                activeforeground=self.FG, font=("Segoe UI", 9)
+                bg=self.CARD, fg=self.FG, selectcolor="#FFF5F8", activebackground=self.CARD,
+                activeforeground=self.FG, font=("Segoe UI Variable Text", 9)
             ).pack(side="left", padx=(0, 10))
 
         prompt_box = tk.Frame(tab, bg=self.CARD_ALT, padx=14, pady=20)
         prompt_box.pack(fill="x", pady=8)
-        tk.Label(prompt_box, text="Sign This:", bg=self.CARD_ALT, fg=self.MUTED, font=("Segoe UI", 10)).pack()
+        tk.Label(prompt_box, text="Sign This:", bg=self.CARD_ALT, fg=self.MUTED, font=("Segoe UI Variable Text", 10)).pack()
         self.quiz_target_var = tk.StringVar(value=self.practice.display_target())
-        tk.Label(prompt_box, textvariable=self.quiz_target_var, bg=self.CARD_ALT, fg=self.GREEN, font=("Bahnschrift", 26, "bold")).pack(pady=6)
+        tk.Label(prompt_box, textvariable=self.quiz_target_var, bg=self.CARD_ALT, fg=self.GREEN, font=("Segoe UI Variable Display", 26, "bold")).pack(pady=6)
 
         q_btns = tk.Frame(tab, bg=self.CARD)
         q_btns.pack(fill="x", pady=8)
@@ -470,20 +476,20 @@ class SignTalkGUI:
         self._btn(q_btns, "Skip Sign", self._skip_quiz).pack(side="left", padx=4)
 
         self.quiz_score_var = tk.StringVar(value="Score: 0 / 0 (0%) | Streak: 0")
-        tk.Label(tab, textvariable=self.quiz_score_var, bg=self.CARD, fg=self.FG, font=("Segoe UI", 10, "bold")).pack(anchor="w", pady=(14, 4))
+        tk.Label(tab, textvariable=self.quiz_score_var, bg=self.CARD, fg=self.FG, font=("Segoe UI Variable Text", 10, "bold")).pack(anchor="w", pady=(14, 4))
         self.quiz_feedback_var = tk.StringVar(value=self.practice.feedback)
-        tk.Label(tab, textvariable=self.quiz_feedback_var, bg=self.CARD, fg=self.AMBER, font=("Segoe UI", 9), wraplength=340, justify="left").pack(anchor="w")
+        tk.Label(tab, textvariable=self.quiz_feedback_var, bg=self.CARD, fg=self.AMBER, font=("Segoe UI Variable Text", 9), wraplength=380, justify="left").pack(anchor="w")
 
     def _build_train_tab(self):
         tab = tk.Frame(self.tabs, bg=self.CARD, padx=14, pady=12)
         self.tabs.add(tab, text="Add & Retrain")
 
         # Dynamic phrase section
-        tk.Label(tab, text="1. Add Dynamic Phrase (2-sec clips)", bg=self.CARD, fg=self.FG, font=("Segoe UI", 10, "bold")).pack(anchor="w")
+        tk.Label(tab, text="1. Add Dynamic Phrase (2-sec clips)", bg=self.CARD, fg=self.FG, font=("Segoe UI Variable Text", 10, "bold")).pack(anchor="w")
 
         pack_row = tk.Frame(tab, bg=self.CARD)
         pack_row.pack(fill="x", pady=(6, 2))
-        tk.Label(pack_row, text="Quick Pack:", bg=self.CARD, fg=self.MUTED, font=("Segoe UI", 9)).pack(side="left")
+        tk.Label(pack_row, text="Quick Pack:", bg=self.CARD, fg=self.MUTED, font=("Segoe UI Variable Text", 9)).pack(side="left")
         self.pack_labels = [
             "YES", "NO", "GOOD", "FINE", "WATER", "WHO",
             "WHERE", "YOU", "CALL", "COME", "LISTEN", "BYE", "NONE",
@@ -493,20 +499,20 @@ class SignTalkGUI:
         pack_combo.pack(side="left", padx=8)
         pack_combo.bind("<<ComboboxSelected>>", lambda _e: self._load_pack_phrase(self.pack_var.get()))
         self.pack_count_var = tk.StringVar(value="")
-        tk.Label(pack_row, textvariable=self.pack_count_var, bg=self.CARD, fg=self.GREEN, font=("Segoe UI", 9, "bold")).pack(side="left")
+        tk.Label(pack_row, textvariable=self.pack_count_var, bg=self.CARD, fg=self.GREEN, font=("Segoe UI Variable Text", 9, "bold")).pack(side="left")
 
         self.phrase_hint_var = tk.StringVar(value="")
-        tk.Label(tab, textvariable=self.phrase_hint_var, bg=self.CARD, fg="#22D3EE", font=("Segoe UI", 8), wraplength=340, justify="left").pack(anchor="w", pady=(0, 4))
+        tk.Label(tab, textvariable=self.phrase_hint_var, bg=self.CARD, fg=self.GREEN, font=("Segoe UI Variable Text", 8, "bold"), wraplength=380, justify="left").pack(anchor="w", pady=(0, 4))
 
         form = tk.Frame(tab, bg=self.CARD)
         form.pack(fill="x", pady=4)
-        tk.Label(form, text="Label (e.g. WATER):", bg=self.CARD, fg=self.MUTED, font=("Segoe UI", 9)).grid(row=0, column=0, sticky="w")
+        tk.Label(form, text="Label (e.g. WATER):", bg=self.CARD, fg=self.MUTED, font=("Segoe UI Variable Text", 9)).grid(row=0, column=0, sticky="w")
         self.phrase_label_entry = tk.Entry(form, bg=self.CARD_ALT, fg=self.FG, insertbackground=self.FG, relief="flat")
         self.phrase_label_entry.grid(row=0, column=1, sticky="ew", padx=(8, 0), pady=2)
-        tk.Label(form, text="Display (English):", bg=self.CARD, fg=self.MUTED, font=("Segoe UI", 9)).grid(row=1, column=0, sticky="w")
+        tk.Label(form, text="Display (English):", bg=self.CARD, fg=self.MUTED, font=("Segoe UI Variable Text", 9)).grid(row=1, column=0, sticky="w")
         self.phrase_en_entry = tk.Entry(form, bg=self.CARD_ALT, fg=self.FG, insertbackground=self.FG, relief="flat")
         self.phrase_en_entry.grid(row=1, column=1, sticky="ew", padx=(8, 0), pady=2)
-        tk.Label(form, text="Hindi (optional):", bg=self.CARD, fg=self.MUTED, font=("Segoe UI", 9)).grid(row=2, column=0, sticky="w")
+        tk.Label(form, text="Hindi (optional):", bg=self.CARD, fg=self.MUTED, font=("Segoe UI Variable Text", 9)).grid(row=2, column=0, sticky="w")
         self.phrase_hi_entry = tk.Entry(form, bg=self.CARD_ALT, fg=self.FG, insertbackground=self.FG, relief="flat")
         self.phrase_hi_entry.grid(row=2, column=1, sticky="ew", padx=(8, 0), pady=2)
         form.columnconfigure(1, weight=1)
@@ -516,14 +522,14 @@ class SignTalkGUI:
         p_btns.pack(fill="x", pady=(4, 6))
         self._btn(p_btns, "Record 1 Clip", lambda: self._start_phrase_rec(1), bg=self.ACCENT).pack(side="left", padx=(0, 6))
         self._btn(p_btns, "Record 5 Clips", lambda: self._start_phrase_rec(5)).pack(side="left", padx=4)
-        self._btn(p_btns, "Retrain Words", self._retrain_words, bg="#0E7490").pack(side="left", padx=4)
+        self._btn(p_btns, "Retrain Words", self._retrain_words, bg=self.ACCENT_DARK).pack(side="left", padx=4)
 
         # Static sign section
         tk.Frame(tab, bg=self.CARD_ALT, height=2).pack(fill="x", pady=12)
-        tk.Label(tab, text="2. Add Static Sign (SPACE, DEL, 0-9)", bg=self.CARD, fg=self.FG, font=("Segoe UI", 10, "bold")).pack(anchor="w")
+        tk.Label(tab, text="2. Add Static Sign (SPACE, DEL, 0-9)", bg=self.CARD, fg=self.FG, font=("Segoe UI Variable Text", 10, "bold")).pack(anchor="w")
         s_form = tk.Frame(tab, bg=self.CARD)
         s_form.pack(fill="x", pady=6)
-        tk.Label(s_form, text="Label:", bg=self.CARD, fg=self.MUTED, font=("Segoe UI", 9)).pack(side="left")
+        tk.Label(s_form, text="Label:", bg=self.CARD, fg=self.MUTED, font=("Segoe UI Variable Text", 9)).pack(side="left")
         self.static_label_entry = tk.Entry(s_form, bg=self.CARD_ALT, fg=self.FG, insertbackground=self.FG, relief="flat", width=16)
         self.static_label_entry.insert(0, "SPACE")
         self.static_label_entry.pack(side="left", padx=8)
@@ -532,10 +538,10 @@ class SignTalkGUI:
         s_btns.pack(fill="x", pady=4)
         self.static_rec_btn = self._btn(s_btns, "Start Static Rec", self._toggle_static_rec, bg=self.ACCENT)
         self.static_rec_btn.pack(side="left", padx=(0, 6))
-        self._btn(s_btns, "Retrain Letters", self._retrain_letters, bg="#0E7490").pack(side="left", padx=4)
+        self._btn(s_btns, "Retrain Letters", self._retrain_letters, bg=self.ACCENT_DARK).pack(side="left", padx=4)
 
         self.train_status_var = tk.StringVar(value="Ready to record new signs or retrain.")
-        tk.Label(tab, textvariable=self.train_status_var, bg=self.CARD, fg=self.AMBER, font=("Segoe UI", 9), wraplength=340, justify="left").pack(anchor="w", pady=(12, 0))
+        tk.Label(tab, textvariable=self.train_status_var, bg=self.CARD, fg=self.AMBER, font=("Segoe UI Variable Text", 9), wraplength=380, justify="left").pack(anchor="w", pady=(12, 0))
 
     def _refresh_model_summary(self):
         lc = len(self.rec.model.classes_) if self.rec.model is not None else 0
@@ -603,7 +609,7 @@ class SignTalkGUI:
     def _draw_guide_pose(self):
         self.guide_canvas.delete("all")
         if not self.guide_seq:
-            self.guide_canvas.create_text(65, 59, text="No preview", fill=self.MUTED, font=("Segoe UI", 9))
+            self.guide_canvas.create_text(65, 59, text="No preview", fill=self.MUTED, font=("Segoe UI Variable Text", 9))
             return
         pts = self.guide_seq[self.guide_frame_idx % len(self.guide_seq)]
         # Normalize bounding box cleanly into 130x118 canvas
@@ -617,10 +623,10 @@ class SignTalkGUI:
         coords = [(cx + float(x) * scale, cy + float(y) * scale) for x, y in zip(xs, ys)]
 
         for a, b in HAND_CONNECTIONS:
-            self.guide_canvas.create_line(coords[a][0], coords[a][1], coords[b][0], coords[b][1], fill="#A78BFA", width=2)
+            self.guide_canvas.create_line(coords[a][0], coords[a][1], coords[b][0], coords[b][1], fill="#FDE8EF", width=2)
         for i, (px, py) in enumerate(coords):
             r = 3 if i in (0, 4, 8, 12, 16, 20) else 2
-            color = self.GREEN if i in (4, 8, 12, 16, 20) else (self.AMBER if i == 0 else "#C4B5FD")
+            color = "#FFFFFF" if i in (4, 8, 12, 16, 20) else ("#FCE0EA" if i == 0 else "#F472B6")
             self.guide_canvas.create_oval(px - r, py - r, px + r, py + r, fill=color, outline="")
 
     def _animate_guide_preview(self):
