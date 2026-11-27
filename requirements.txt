@@ -4,4 +4,8 @@ numpy
 pandas
 scikit-learn
 joblib
+pillow
+edge-tts
 pyttsx3
+matplotlib
+tabulate

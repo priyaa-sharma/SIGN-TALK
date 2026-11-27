@@ -1,0 +1,179 @@
+{
+  "HELLO": {
+    "en": "HELLO",
+    "hi": "नमस्ते",
+    "es": "HOLA",
+    "fr": "BONJOUR",
+    "hint": "Open hand raised near forehead/side, wave outward"
+  },
+  "THANKYOU": {
+    "en": "THANK YOU",
+    "hi": "धन्यवाद",
+    "es": "GRACIAS",
+    "fr": "MERCI",
+    "hint": "Flat hand from chin moving forward and down"
+  },
+  "SORRY": {
+    "en": "SORRY",
+    "hi": "माफ़ कीजिए",
+    "es": "LO SIENTO",
+    "fr": "DÉSOLÉ",
+    "hint": "Fist (A/S shape) rubbing in a circle on chest"
+  },
+  "PLEASE": {
+    "en": "PLEASE",
+    "hi": "कृपया",
+    "es": "POR FAVOR",
+    "fr": "S'IL VOUS PLAÎT",
+    "hint": "Flat palm rubbing in a circle on chest"
+  },
+  "ILOVEYOU": {
+    "en": "I LOVE YOU",
+    "hi": "मैं तुमसे प्यार करता हूँ",
+    "es": "TE QUIERO",
+    "fr": "JE T'AIME",
+    "hint": "Thumb, index, and pinky extended (ILY hand)"
+  },
+  "YES": {
+    "en": "YES",
+    "hi": "हाँ",
+    "es": "SÍ",
+    "fr": "OUI",
+    "hint": "Closed fist (S shape) nodding up and down"
+  },
+  "NO": {
+    "en": "NO",
+    "hi": "नहीं",
+    "es": "NO",
+    "fr": "NON",
+    "hint": "Index and middle fingers tapping thumb twice"
+  },
+  "GOOD": {
+    "en": "GOOD",
+    "hi": "अच्छा",
+    "es": "BUENO",
+    "fr": "BIEN",
+    "hint": "Flat hand from chin moving forward cleanly"
+  },
+  "BAD": {
+    "en": "BAD",
+    "hi": "बुरा",
+    "es": "MALO",
+    "fr": "MAUVAIS",
+    "hint": "Flat hand from chin flipping palm downward"
+  },
+  "FINE": {
+    "en": "FINE",
+    "hi": "ठीक है",
+    "es": "BIEN",
+    "fr": "ÇA VA",
+    "hint": "Open 5 hand, thumb tapping center of chest"
+  },
+  "WATER": {
+    "en": "WATER",
+    "hi": "पानी",
+    "es": "AGUA",
+    "fr": "EAU",
+    "hint": "W shape (3 fingers up) tapping chin twice"
+  },
+  "WHO": {
+    "en": "WHO",
+    "hi": "कौन",
+    "es": "QUIÉN",
+    "fr": "QUI",
+    "hint": "Index finger circling gently around mouth"
+  },
+  "WHERE": {
+    "en": "WHERE",
+    "hi": "कहाँ",
+    "es": "DÓNDE",
+    "fr": "OÙ",
+    "hint": "Index finger pointing up, wagging left and right"
+  },
+  "YOU": {
+    "en": "YOU",
+    "hi": "तुम",
+    "es": "TÚ",
+    "fr": "TOI",
+    "hint": "Index finger pointing straight forward"
+  },
+  "CALL": {
+    "en": "CALL",
+    "hi": "कॉल",
+    "es": "LLAMAR",
+    "fr": "APPELER",
+    "hint": "Y shape (thumb + pinky out) held near ear"
+  },
+  "COME": {
+    "en": "COME",
+    "hi": "आओ",
+    "es": "VEN",
+    "fr": "VIENS",
+    "hint": "Index finger beckoning inward toward yourself"
+  },
+  "LISTEN": {
+    "en": "LISTEN",
+    "hi": "सुनो",
+    "es": "ESCUCHA",
+    "fr": "ÉCOUTE",
+    "hint": "Cupped hand brought up beside your ear"
+  },
+  "BYE": {
+    "en": "BYE",
+    "hi": "अलविदा",
+    "es": "ADIÓS",
+    "fr": "AU REVOIR",
+    "hint": "Open palm waving side to side"
+  },
+  "DRINK": {
+    "en": "DRINK",
+    "hi": "पीना",
+    "es": "BEBER",
+    "fr": "BOIRE",
+    "hint": "C shape tilting toward mouth like a cup"
+  },
+  "EAT": {
+    "en": "EAT",
+    "hi": "खाना",
+    "es": "COMER",
+    "fr": "MANGER",
+    "hint": "Pinched fingers (flat O) tapping mouth"
+  },
+  "HELP": {
+    "en": "HELP",
+    "hi": "मदद",
+    "es": "AYUDA",
+    "fr": "AIDE"
+  },
+  "BATHROOM": {
+    "en": "BATHROOM",
+    "hi": "बाथरूम",
+    "es": "BAÑO",
+    "fr": "TOILETTES",
+    "hint": "T shape shaking gently side to side"
+  },
+  "WAIT": {
+    "en": "WAIT",
+    "hi": "रुकिए",
+    "es": "ESPERA",
+    "fr": "ATTENDEZ"
+  },
+  "STOP": {
+    "en": "STOP",
+    "hi": "रुकें",
+    "es": "ALTO",
+    "fr": "ARRÊTEZ"
+  },
+  "GOODMORNING": {
+    "en": "GOOD MORNING",
+    "hi": "सुप्रभात",
+    "es": "BUENOS DÍAS",
+    "fr": "BONJOUR"
+  },
+  "HOWAREYOU": {
+    "en": "HOW ARE YOU",
+    "hi": "आप कैसे हैं",
+    "es": "CÓMO ESTÁS",
+    "fr": "COMMENT ALLEZ-VOUS"
+  }
+}
