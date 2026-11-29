@@ -2,9 +2,9 @@ import json
 import os
 import numpy as np
 
-SEQ_LEN = 30            # every clip is squeezed to 30 frames
-CLIP_SECONDS = 2.0      # how long you sign for
-COUNTDOWN = 2.0         # get-ready time before each clip
+SEQ_LEN = 30            
+CLIP_SECONDS = 2.0      
+COUNTDOWN = 2.0         
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PHRASES_PATH = os.path.join(BASE_DIR, "data", "phrases.json")
@@ -21,7 +21,6 @@ DEFAULT_WORD_DISPLAY = {
 
 
 def load_phrase_metadata():
-    """Load display text and multilingual translations from data/phrases.json."""
     if os.path.exists(PHRASES_PATH):
         try:
             with open(PHRASES_PATH, "r", encoding="utf-8") as f:
@@ -109,7 +108,7 @@ def clip_to_sequence(frames):
         return None
     filled = []
     for i in range(len(frames)):
-        j = valid[np.argmin(np.abs(valid - i))]   # nearest frame with a hand
+        j = valid[np.argmin(np.abs(valid - i))]   
         filled.append(frames[j])
     filled = np.array(filled)
     pick = np.linspace(0, len(filled) - 1, SEQ_LEN).round().astype(int)
@@ -145,7 +144,7 @@ def _mirror_sequence(seq):
         out[:, 0:63:3] *= -1.0
         out[:, 63] = 1.0 - out[:, 63]
     elif out.shape[1] == 130:
-        # Swap hand slots when mirroring so left-to-right ordering stays consistent
+        
         h0 = out[:, :65].copy()
         h1 = out[:, 65:].copy()
         for h in (h0, h1):
@@ -159,12 +158,12 @@ def _mirror_sequence(seq):
 def augment_sequence(seq, rng, mirror=False):
     """Generate realistic augmented variants of a training sequence."""
     variants = []
-    # Speed variations + mild landmark noise
+    
     for speed in (0.85, 1.15):
         warped = _resample_sequence(seq, speed)
         noise = rng.normal(0.0, 0.012, size=warped.shape).astype(np.float32)
         variants.append(warped + noise)
-    # Mild spatial jitter on original timing
+    
     variants.append(seq + rng.normal(0.0, 0.015, size=seq.shape).astype(np.float32))
     if mirror:
         variants.append(_mirror_sequence(seq))

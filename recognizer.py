@@ -17,7 +17,6 @@ CONTROL_LABELS = {"SPACE", "DEL", "CLEAR", "SPEAK"}
 
 
 class SignRecognizer:
-    """Unified state machine for static signs, dynamic word sequences, and sentence building."""
 
     def __init__(self, model_path="model.pkl", words_model_path="words_model.pkl"):
         self.model_path = model_path
@@ -153,7 +152,6 @@ class SignRecognizer:
                 speak_label(label)
 
     def process(self, hands, now=None):
-        """Process detected hands for one frame and return structured UI state."""
         if now is None:
             now = time.time()
 
@@ -259,7 +257,6 @@ class SignRecognizer:
 
 
 class PracticeSession:
-    """Interactive Practice / Quiz tracker for letters and phrases."""
 
     def __init__(self, recognizer):
         self.recognizer = recognizer

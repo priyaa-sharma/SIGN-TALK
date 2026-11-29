@@ -106,7 +106,6 @@ def render_ui(frame, status, sentence, hold_progress=0.0, show_chrome=True):
 
 
 def run_opencv_overlay():
-    """Lightweight OpenCV window mode (with hold bar and keyboard shortcuts)."""
     rec = SignRecognizer()
     tracker = HandTracker(num_hands=2 if rec.needs_two_hands else 1)
     cap = cv2.VideoCapture(0)
@@ -177,7 +176,7 @@ class SignTalkGUI:
         self.cap = cv2.VideoCapture(0)
 
         # In-app recording state
-        self.rec_mode = None         # None, 'phrase_countdown', 'phrase_recording', 'static_recording'
+        self.rec_mode = None        
         self.rec_label = ""
         self.rec_t0 = 0.0
         self.rec_frames = []

@@ -98,7 +98,6 @@ threading.Thread(target=_worker, daemon=True).start()
 
 
 def speak(text, lang=None):
-    """Say the text out loud using the selected language's neural voice."""
     if not text or not text.strip() or is_muted():
         return
     with _lock:
@@ -113,7 +112,6 @@ def speak(text, lang=None):
 
 
 def speak_label(label, lang=None):
-    """Translate a sign label if available and speak it in the active language."""
     active_lang = lang if lang in LANGUAGES else get_language()
     text = get_display_text(label, active_lang)
     speak(text, lang=active_lang)
